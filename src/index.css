@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  body {
+    @apply bg-[#09090b] text-zinc-100 font-sans antialiased selection:bg-zinc-700 selection:text-white;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(24, 24, 27, 0.5) 0px, transparent 50%),
+      radial-gradient(at 100% 0%, rgba(39, 39, 42, 0.3) 0px, transparent 50%);
+    background-attachment: fixed;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-800 rounded-full hover:bg-zinc-700 transition-colors;
+  }
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  @apply bg-zinc-900/50 backdrop-blur-md border border-zinc-800/80 shadow-xl;
+}
+
+.glass-card {
+  @apply bg-zinc-900/30 backdrop-blur-sm border border-zinc-800/50 hover:border-zinc-700/80 transition-all duration-300;
+}
+
+.input-field {
+  @apply w-full px-3 py-2 bg-zinc-900/80 border border-zinc-800 rounded-lg text-sm text-zinc-100 focus:outline-none focus:border-zinc-600 focus:ring-1 focus:ring-zinc-600 transition-all duration-200;
+}
+
+.btn-primary {
+  @apply px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-950 font-medium rounded-lg text-sm transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-zinc-100 border border-zinc-800 hover:border-zinc-700 font-medium rounded-lg text-sm transition-all duration-200 flex items-center justify-center gap-2;
+}
+
+.btn-danger {
+  @apply px-4 py-2 bg-red-950/40 hover:bg-red-900/40 text-red-400 border border-red-900/50 hover:border-red-800 font-medium rounded-lg text-sm transition-all duration-200 flex items-center justify-center gap-2;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+}
+
